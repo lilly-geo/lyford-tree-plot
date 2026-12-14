@@ -92,3 +92,9 @@ h2 {margin: 10px 0;}
     margin-left: 8px;
     min-width: 80px;   /* stops it resizing between Play and Pause */
 }
+@media (max-width: 800px) {
+    .layout { flex-direction: column; }
+    .left { width: 100%; }
+    #map { height: 60vh; }
+    .right h2 { display: none; }
+}
