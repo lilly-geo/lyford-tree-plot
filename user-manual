@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+  <head>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="icon" type="image/svg+xml" href="map.svg">
+      <title>User Manual: Lyford Mapped Tree Plot</title>
+      <style>
+          body { font-family: sans-serif; line-height: 1.5; max-width: 800px; margin: 0 auto; padding: 20px; color: #222; }
+          h1, h2 { line-height: 1.2; }
+          pre { background: #f2f2f2; padding: 12px; overflow-x: auto; }
+          li { margin-bottom: 4px; }
+      </style>
+  </head>
+  <body>
+      <h1>User Manual: Fifty Years in the Lyford Plot, Harvard Forest (1969&ndash;2021)</h1>
+      <p>Lilly Nahar</p>
+      <p><a href="https://lilly-geo.github.io/lyford-tree-plot/">Open the project</a><br>
+      <a href="https://github.com/lilly-geo/lyford-tree-plot">View the code on GitHub, including the Python scripts</a></p>
+  
+      <h2>1. Project goal</h2>
+      <p>This web map visualizes how one forest plot changed over about 50 years. The Lyford Mapped Tree Plot
+      is part of the Harvard Forest Long-Term Ecological Research (LTER) program, which examines ecological
+      dynamics in New England resulting from natural disturbances, environmental change and human impacts.
+      The map shows where trees stood, how large they grew and how species composition shifted across six
+      censuses: 1969, 1975, 1991 (measured 1987&ndash;1992), 2001, 2011 and 2021.</p>
+  
+      <h2>2. Data</h2>
+      <ul>
+          <li><a href="https://doi.org/10.6073/pasta/d8d6cdabff930d396e2c474e8595ce3c">HF032, Lyford Mapped Tree Plot</a>:
+          species, position, condition and diameter at breast height (DBH) for each tree.</li>
+          <li><a href="https://doi.org/10.6073/pasta/f9f5fc54a7429ef53367b66f9d8c6598">HF358, Lyford tree-ring plots</a>:
+          used only to georeference the plot.</li>
+      </ul>
+      <p>Copies of both CSV files, <code>hf032-01-tree.csv</code> and <code>hf358-01-lyford-tree.csv</code>,
+      are in the <code>data</code> folder of the GitHub repository.</p>
+  
+      <h2>3. Implementation and workflow</h2>
+      <h3>Data preparation (Python)</h3>
+      <p>The script <code>lyfordproject_data_fitandprep.py</code> reads both CSV files, cleans them, georeferences
+      the trees and writes the files used by the web page. Cleaning included handling the text encoding, trailing
+      spaces in species and condition codes, and numbers stored as text. A tree counts as alive in a census only
+      if it is coded as living and has a DBH.</p>
+      
+      <h3>Georeferencing</h3>
+      <p>HF032 records positions in feet from local baselines, with no surveyed origin or rotation. A first attempt,
+      which centered the plot on the rounded location in the metadata and assumed the grid faced true north, did not
+      match the imagery and was off by roughly 240 m.</p>
+      <p>The solution used HF358, which has GPS centers for three small plots inside the Lyford plot and records
+      trees by distance and compass bearing from each center. Many of these trees share ID numbers with HF032:</p>
+      <ol>
+          <li><b>Matching:</b> trees were paired by ID and checked for matching species.</li>
+          <li><b>Compass correction:</b> fallen logs recorded in both datasets were compared
+          (<code>logdirection.py</code>). HF032 gives their direction from true north, and HF358 bearings differed by
+          about 14&deg; (12 of 14 logs differed in the same direction). This agrees with the NOAA magnetic declination
+          of 14.47&deg; W, so the HF358 bearings were treated as magnetic and corrected.</li>
+          <li><b>Fitting:</b> a least-squares fit found one grid rotation shared by all three plots, plus each plot
+          center&rsquo;s position in the grid. Poorly matched trees were removed iteratively.</li>
+          <li><b>Transformation:</b> every tree was converted from feet to meters, rotated and converted to WGS84
+          latitude and longitude.</li>
+      </ol>
+      <p><b>Results:</b> 123 trees were used in the final fit. The grid is rotated about 4.35&deg; west of true north,
+      the fitted scale of 1.000 confirms the feet-to-meters conversion, and the typical (RMS) error of the fit is
+      1.56 m. Fitting the three plots separately gave rotations within about 2.2&deg; of each other.</p>
+      <p>The overall position is still approximate. It depends on GPS readings taken under tree canopy, and the
+      compass correction rests on a small sample of 14 logs.</p>
+      
+      <h3>Outputs</h3>
+      <p>The script writes one GeoJSON point per tree with its DBH for all six censuses, plus living basal area
+      (m&sup2;/ha) and tree counts by species over the 2.88 ha plot. Both are also saved as JavaScript files so the
+      page can load them without a server.</p>
+      <h3>Web page (HTML, CSS, JavaScript)</h3>
+      <ul>
+          <li><b>Leaflet</b> draws the basemaps and tree points, using canvas rendering for speed.</li>
+          <li><b>D3</b> draws the stacked area chart and the growth chart for each tree.</li>
+      </ul>
+  
+      <h2>4. Features and how to use them</h2>
+      <ul>
+          <li><b>Census year:</b> drag the slider, or press Play to step through the years. The speed menu
+          changes how fast it plays.</li>
+          <li><b>Tree symbols:</b> color shows species and size shows DBH. Sizes are relative, not to map scale.</li>
+          <li><b>Tree details:</b> click a tree to see its species, ID, block, growth chart and DBH table.
+          Playback pauses while you read.</li>
+          <li><b>Species filter:</b> click species in the legend or chart. Several can be selected. Click one
+          again to remove it, or click the page background to clear all.</li>
+          <li><b>Chart views:</b> switch between basal area and tree count. The line above the chart reports the
+          living trees and basal area for the current year and selection.</li>
+          <li><b>Map controls:</b> zoom with the buttons or mouse wheel, and choose a basemap with the layers
+          button at the top right.</li>
+      </ul>
+  
+      <h2>5. Installation</h2>
+      <p><b>Use it online.</b> Nothing needs to be installed. Open the project at
+      <a href="https://lilly-geo.github.io/lyford-tree-plot/">https://lilly-geo.github.io/lyford-tree-plot/</a>.</p>
+      
+      <p><b>Get the files.</b> All code and data are at
+      <a href="https://github.com/lilly-geo/lyford-tree-plot">https://github.com/lilly-geo/lyford-tree-plot</a>.</p>
+      
+      <p><b>Run it on your computer.</b></p>
+      <ol>
+          <li>On the GitHub page, click the green <b>Code</b> button, then <b>Download ZIP</b>.</li>
+          <li>Unzip the download. Keep all the files together, with the <code>data</code> folder inside the main folder.</li>
+          <li>Open <code>index.html</code> in a web browser. No local server is needed, but you do need an internet
+          connection for Leaflet, D3 and the basemaps.</li>
+      </ol>
+      
+      <p>To host it on another web server, upload the whole folder without changing its structure.
+      The files are organized like this:</p>
+      <pre>
+      lyford-tree-plot/
+          index.html                          project page
+          user-manual.html                    this manual
+          lyford-style.css                    page styles
+          lyford-script.js                    map and chart code
+          lyfordproject_data_fitandprep.py    data preparation and georeferencing
+          logdirection.py                     compass bearing check using fallen logs
+          map.svg                             favicon image
+          data/
+              hf032-01-tree.csv               source data (HF032)
+              hf358-01-lyford-tree.csv        source data (HF358)
+              declinationData.pdf             magnetic declination reference
+              georef.json                     georeferencing results
+              trees.geojson                   tree points
+              basal_area.json                 basal area and counts
+              trees.js                        tree data loaded by the page
+              basal_area.js                   chart data loaded by the page
+      </pre>
+      <h2>6. Limitations</h2>
+      <ul>
+          <li>Relative tree positions follow the original survey, but the position of the whole plot is approximate.</li>
+          <li>Some trees have missing or irregular measurements between censuses, which appear as gaps or sudden
+          changes in their growth charts.</li>
+          <li>The less common species are grouped as &quot;Other species.&quot;</li>
+      </ul>
+  </body>
+</html>
