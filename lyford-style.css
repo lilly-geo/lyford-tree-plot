@@ -1,0 +1,94 @@
+body {padding: 0; margin: 0; font-family: sans-serif;}
+#map {height: 600px;}
+h2 {margin: 10px 0;}
+.axis line {
+    fill: none;
+    stroke: black;
+}
+.axis text {
+    font-family: sans-serif;
+    font-size: 12px;
+}
+.layout {
+    display: flex;
+    gap: 20px;
+    padding: 0 10px;
+}
+.left {
+    width: 60%;
+}
+.right {
+    flex: 1;
+    min-width: 0;
+    max-width: 900px;
+}
+/* census slider */
+#controls {
+    padding: 8px 4px;
+}
+#year-slider {
+    width: 100%;
+}
+#year-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #444;
+}
+/* right panel */
+#summary {
+    height: 24px;
+    font-size: 16px;
+    padding-left: 10%;   /* 60 / 600, the chart's left margin */
+}
+#legend {
+    padding: 0 3.33% 0 10%;   /* right and left chart margins */
+}
+.legend-item {
+    display: inline-block;
+    width: 48%;
+    font-size: 14px;
+    margin: 2px 0;
+}
+.legend-swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+/* popup */
+.popup-table td {
+    padding: 0 8px 0 0;
+    font-size: 12px;
+}
+.popup-table tr.current {
+    font-weight: bold;
+}
+#note {
+    padding: 5px 4px;
+    font-size: 12px;
+    color: #555;
+}
+#chart-toggle {
+    padding-left: 10%;
+}
+#chart-toggle button {
+    cursor: pointer;
+    border: 1px solid #999;
+    background: white;
+    padding: 3px 10px;
+}
+#chart-toggle button.selected {
+    background: #444;
+    color: white;
+}
+#play-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#play-button {
+    margin-left: 8px;
+    min-width: 80px;   /* stops it resizing between Play and Pause */
+}

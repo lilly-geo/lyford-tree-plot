@@ -1,0 +1,44 @@
+{
+ "rotation_deg": -4.346816337597823,
+ "anchor_x_m": -40.56957846433755,
+ "anchor_y_m": -122.0794235562545,
+ "anchor_lat": 42.53067,
+ "anchor_lon": -72.18287666666667,
+ "declination_w_deg_removed": 14.47,
+ "declination_source": "NOAA DGRF2010, 2013-05-06; supported by fallen-log bearing test",
+ "checks": {
+  "counts": {
+   "hf358_live_trees": 135,
+   "with_tag_and_position": 135,
+   "after_duplicate_tags_dropped": 129,
+   "found_in_hf032": 129,
+   "after_species_check": 126,
+   "used_in_fit": 123
+  },
+  "per_plot": {
+   "LF1": {
+    "matched": 38,
+    "kept": 38,
+    "rotation_deg": -3.77
+   },
+   "LF2": {
+    "matched": 40,
+    "kept": 37,
+    "rotation_deg": -5.93
+   },
+   "LF3": {
+    "matched": 48,
+    "kept": 48,
+    "rotation_deg": -3.74
+   }
+  },
+  "scale": 1.0,
+  "rms_residual_m": 1.56,
+  "gps_triangle": {
+   "rotation_deg": 2.91,
+   "tree_minus_gps_deg_no_declination": 7.21,
+   "uncertainty_deg": 3.1,
+   "distinguishes_true_from_magnetic": false
+  }
+ }
+}

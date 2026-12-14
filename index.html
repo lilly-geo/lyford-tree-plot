@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Lyford Mapped Tree Plot, Harvard Forest</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+        <link rel="stylesheet" href="lyford-style.css"/>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="https://d3js.org/d3.v7.min.js"></script>        
+    </head>
+    <body>
+        <div class="layout">
+            <div class="left">
+                <h2>Fifty years in the Lyford Plot, Harvard Forest (1969&ndash;2021)</h2>
+                <div id="map"></div>
+                <div id="controls">
+                    <div id="play-row">
+                        <span>Census: <b id="year-label"></b></span>
+                        <span>
+                            <label for="play-speed">Speed</label>
+                            <select id="play-speed">
+                                <option value="0.5">0.5x</option>
+                                <option value="1" selected>1x</option>
+                                <option value="1.5">1.5x</option>
+                                <option value="2">2x</option>
+                            </select>
+                            <button id="play-button">&#9654; Play</button>
+                        </span>
+                    </div>
+                    <input type="range" id="year-slider" min="0" max="5" step="1" value="0">
+                    <div id="year-ticks"></div>
+                </div>
+                <div id="note">
+                    <p>
+                        Point size shows trunk diameter (DBH) and color shows species. Tree point sizes are relative and not to map scale. Only living trees are drawn.<br>
+                        Tree positions relative to each other follow the original plot coordinates; the position of the whole plot on the basemap is approximate.
+                    </p>
+                    <b>How to use this map</b>
+                    <ul>
+                        <li>Click on a tree in the map to view its individual data.</li>
+                        <li>Click on tree species in the legend or chart to view data by species. Multiple species can be selected. The summary above the chart updates with the selection.<br>
+                            To deselect one species, it can be clicked again, or click on the background to deselect all.<br>
+                            Selections withstand changing census years, allowing for a comparison across time.</li>
+                        <li>Toggle between basal area and tree count views on the chart.</li>
+                    </ul>
+                    <p>
+                        Data: Foster, Barker Plotkin &amp; Lyford, Harvard Forest Data Archive HF032.
+                    </p>
+                </div>
+            </div>
+            <div class="right">
+                <h2>&nbsp;</h2>
+                <div id="summary"></div>
+                <div id="chart-toggle">
+                    <button data-mode="rows" class="selected">Basal area</button>
+                    <button data-mode="counts">Tree count</button>
+                </div>
+                <div id="areachart"></div>
+                <div id="legend"></div>
+            </div>
+        </div>
+        <script src="data/trees.js"></script>
+        <script src="data/basal_area.js"></script>
+        <script src="lyford-script.js"></script>
+    </body>
+</html>
